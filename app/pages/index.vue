@@ -50,18 +50,16 @@ useHead({
 </script>
 
 <template>
-  <div class="min-h-screen bg-cream text-ink font-sans">
+  <div id="home" class="min-h-screen bg-cream text-ink font-sans">
     <SiteHeader />
-    <main>
+    <main id="main">
       <HeroSection />
-      <TrustBar />
-      <AboutSection />
-      <PackagesSection />
       <GallerySection />
+      <PackagesSection />
+      <AboutSection />
       <TestimonialsSection />
       <ContactSection />
     </main>
     <SiteFooter />
-    <StickyMobileCta />
   </div>
 </template>

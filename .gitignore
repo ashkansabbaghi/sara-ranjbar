@@ -20,3 +20,4 @@ node_modules
 .content
 public/uploads
 app/data/content.generated.json
+.preview-content/

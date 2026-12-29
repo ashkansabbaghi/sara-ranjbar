@@ -1,91 +1,98 @@
 <script setup lang="ts">
-const { instagramUrl, hasInstagram, buildWhatsAppUrl, defaultConsultMessage, hasWhatsApp } =
-  useContact()
-
+const { instagramUrl, hasInstagram } = useContact()
 const { gallery, page } = useSiteContent()
-
 const links = [
-  { href: '#about', label: 'درباره' },
-  ...(page.packages.items.length ? [{ href: '#packages', label: 'پکیج‌ها' }] : []),
-  ...(gallery.length ? [{ href: '#gallery', label: 'گالری' }] : []),
+  { href: '#home', label: 'خانه' },
+  ...(gallery.length ? [{ href: '#gallery', label: 'نمونه‌کارها' }] : []),
+  ...(page.packages.items.length ? [{ href: '#packages', label: 'خدمات و تعرفه‌ها' }] : []),
+  { href: '#about', label: 'درباره سارا' },
   { href: '#contact', label: 'تماس' },
 ]
 
 const open = ref(false)
+const toggle = ref<HTMLButtonElement>()
+const active = ref('#home')
+
+function closeWhenLeaving(event: FocusEvent) {
+  if (event.currentTarget instanceof HTMLElement &&
+      (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget))) {
+    open.value = false
+  }
+}
+
+function escapeMenu() {
+  if (!open.value) return
+  open.value = false
+  toggle.value?.focus()
+}
+
+function updateSection() {
+  const atBottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+  active.value = atBottom ? '#contact' : links.filter(({ href }) =>
+    (document.querySelector(href)?.getBoundingClientRect().top ?? Infinity) <= innerHeight * .35,
+  ).at(-1)?.href ?? '#home'
+}
+onMounted(() => {
+  updateSection()
+  window.addEventListener('scroll', updateSection, { passive: true })
+})
+onUnmounted(() => window.removeEventListener('scroll', updateSection))
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-sand/80 bg-cream/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-      <a href="#" class="group flex flex-col leading-tight">
-        <span class="text-sm font-semibold tracking-wide text-ink">سارا رنجبر</span>
-        <span class="text-[11px] text-ink-muted">آرایش صورت · کرج</span>
-      </a>
-
-      <nav class="hidden items-center gap-6 md:flex" aria-label="منوی اصلی">
-        <a
-          v-for="link in links"
-          :key="link.href"
-          :href="link.href"
-          class="text-sm text-ink-muted transition hover:text-ink"
-        >
+  <a class="skip" href="#main">رفتن به محتوای اصلی</a>
+  <header class="sticky top-0 z-40 bg-cream" @keydown.esc="escapeMenu"
+    @focusout="closeWhenLeaving">
+    <div class="site-wrap bar">
+      <div @click="open = false"><SiteWordmark /></div>
+      <button ref="toggle" type="button" class="toggle" :aria-expanded="open" aria-controls="menu"
+        aria-label="منو" @click="open = !open">
+        <SiteIcon :name="open ? 'close' : 'menu'" />
+      </button>
+      <nav id="menu" :class="{ open }" aria-label="منوی اصلی">
+        <a v-for="link in links" :key="link.href" :href="link.href"
+          :aria-current="active === link.href ? 'location' : undefined" @click="open = false">
           {{ link.label }}
         </a>
       </nav>
-
-      <div class="hidden items-center gap-2 md:flex">
-        <a
-          v-if="hasInstagram"
-          :href="instagramUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-full px-3 py-1.5 text-sm text-ink-muted transition hover:bg-sand hover:text-ink"
-        >
-          اینستاگرام
-        </a>
-        <a
-          :href="hasWhatsApp ? buildWhatsAppUrl(defaultConsultMessage) : '#contact'"
-          :target="hasWhatsApp ? '_blank' : undefined"
-          :rel="hasWhatsApp ? 'noopener noreferrer' : undefined"
-          class="rounded-full bg-ink px-4 py-2 text-sm text-cream transition hover:bg-accent"
-        >
-          گفت‌وگو در واتساپ
+      <div class="actions">
+        <a v-if="hasInstagram" :href="instagramUrl" class="social" aria-label="اینستاگرام"
+          target="_blank" rel="noopener noreferrer"><SiteIcon name="instagram" /></a>
+        <a class="pill" href="#contact" @click="open = false">
+          مشاوره و رزرو <SiteIcon name="arrow" class="size-5 rotate-45" />
         </a>
       </div>
-
-      <button
-        type="button"
-        class="inline-flex items-center justify-center rounded-lg p-2 text-ink md:hidden"
-        :aria-expanded="open"
-        aria-controls="mobile-nav"
-        @click="open = !open"
-      >
-        <span class="sr-only">منو</span>
-        <svg v-if="!open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-        <svg v-else class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-width="1.5" d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      </button>
-    </div>
-
-    <div
-      v-show="open"
-      id="mobile-nav"
-      class="border-t border-sand bg-cream px-4 py-3 md:hidden"
-    >
-      <nav class="flex flex-col gap-2" aria-label="منوی موبایل">
-        <a
-          v-for="link in links"
-          :key="link.href"
-          :href="link.href"
-          class="rounded-lg px-3 py-2 text-sm text-ink-muted hover:bg-sand"
-          @click="open = false"
-        >
-          {{ link.label }}
-        </a>
-      </nav>
     </div>
   </header>
 </template>
+
+<style scoped>
+.skip { position: fixed; top: -150px; background: white; z-index: 50; padding: 1rem; }
+.skip:focus { top: 5px; }
+.bar, nav, .actions, .social { display: flex; align-items: center; }
+.bar { justify-content: space-between; min-height: 85px; }
+.actions { gap: 1.1rem; }
+.social { justify-content: center; width: 44px; height: 44px; }
+nav { gap: clamp(1.2rem, 3vw, 3.25rem); }
+nav a { position: relative; padding-block: .85rem; font-size: .96rem; }
+nav a:hover, nav a[aria-current], .social:hover { color: var(--color-accent); }
+nav a[aria-current]::after {
+  content: ""; position: absolute; bottom: 3px; right: 50%;
+  width: 5px; height: 5px; border-radius: 50%; background: currentColor;
+}
+.toggle { display: none; }
+@media (max-width: 960px) {
+  .toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; order: -1; }
+  .social, nav { display: none; }
+  nav.open {
+    display: grid; position: absolute; top: 100%; inset-inline: 0; gap: 0;
+    padding: 1rem 5%; background: var(--color-cream); box-shadow: 0 25px 35px #321f2114;
+    max-height: 75dvh; overflow-y: auto;
+  }
+  nav a[aria-current]::after { display: none; }
+  .bar { min-height: 68px; }
+  .pill { font-size: .82rem; padding: .5rem 1rem; gap: .5rem; min-height: 42px; }
+  .pill svg { width: 16px; }
+}
+@media(max-width: 370px) { .pill svg { display: none; } }
+</style>

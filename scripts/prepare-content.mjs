@@ -168,6 +168,18 @@ async function main() {
     return { src, width, height }
   }
 
+  // Keep the mobile cover small even when the studio supplies a full-size original.
+  const cover = site.heroImage || items[0]?.file
+  let mobileCover = null
+  if (cover) {
+    await sharp(images.get(cover).input, { limitInputPixels: 60_000_000 })
+      .rotate()
+      .resize({ width: 960, height: 1080, fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 79 })
+      .toFile(join(uploadsOut, 'cover_mobile.webp'))
+    mobileCover = '/uploads/cover_mobile.webp'
+  }
+
   let ogImage = null
   if (site.heroImage) {
     await sharp(images.get(site.heroImage).input, { limitInputPixels: 60_000_000 })
@@ -186,6 +198,7 @@ async function main() {
       ...pick(item.file),
     })),
     heroImage: pick(site.heroImage),
+    mobileCover,
     portraitImage: pick(site.portraitImage),
     ogImage,
     page,

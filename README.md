@@ -18,6 +18,18 @@ npm run generate       # static build in .output/public
 
 Copy `.env.example` to `.env` for local overrides. All values are public (they end up in the HTML).
 
+## Local design preview
+
+For an isolated preview, put test files following the content template in the ignored
+`.preview-content/` folder. Mark test photos in the hero badge in `page.json`.
+Run `CONTENT_DIR=.preview-content NUXT_APP_BASE_URL=/sara-ranjbar/ npm run dev`.
+The normal build still uses `.content/`. Keep preview exports local.
+
+The cover uses the studio hero image, then the first gallery item, then the brush still life.
+The first three distinct images are available in the manual slideshow. The gallery hides
+when empty and adapts to a single photo. The build prepares a smaller mobile cover
+at `/uploads/cover_mobile.webp` alongside the originals and thumbnails.
+
 ## How content gets onto the site
 
 ```

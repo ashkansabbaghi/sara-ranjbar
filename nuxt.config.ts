@@ -28,7 +28,7 @@ export default defineNuxtConfig({
       title: 'سارا رنجبر',
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#f7f5f2' },
+        { name: 'theme-color', content: '#fffcf9' },
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` }],
     },

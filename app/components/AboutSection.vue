@@ -1,36 +1,23 @@
 <script setup lang="ts">
-const { portraitImage, page } = useSiteContent()
+const { portraitImage, page, heroImage, gallery } = useSiteContent()
 const about = page.about
+const image = portraitImage || (heroImage || gallery.length ? { src: '/brushes-small.webp', width: 900, height: 600 } : null)
 </script>
 
 <template>
-  <section id="about" class="scroll-mt-24">
-    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:py-24">
-      <div class="lg:col-span-5">
-        <div class="relative aspect-[5/6] overflow-hidden rounded-3xl bg-sand ring-1 ring-stone-soft/50">
-          <NuxtImg
-            v-if="portraitImage"
-            :src="portraitImage.src"
-            :width="portraitImage.width"
-            :height="portraitImage.height"
-            sizes="xs:100vw sm:100vw md:640px lg:440px"
-            alt="سارا رنجبر"
-            loading="lazy"
-            class="absolute inset-0 h-full w-full object-cover"
-          />
-          <div v-else class="flex h-full flex-col items-center justify-center gap-2 p-6 text-center">
-            <div class="h-24 w-24 rounded-full bg-cream/90 ring-1 ring-accent-soft/40" aria-hidden="true" />
-            <p class="mt-4 text-sm text-ink">سارا رنجبر</p>
-          </div>
-        </div>
-      </div>
-      <div class="flex flex-col justify-center lg:col-span-7">
-        <p class="text-xs font-medium tracking-[0.18em] text-accent">درباره سارا</p>
-        <h2 class="mt-3 text-2xl font-semibold text-ink sm:text-3xl">{{ about.title }}</h2>
-        <div class="mt-6 space-y-4 text-base leading-8 text-ink-muted">
-          <p v-for="(text, i) in about.paragraphs" :key="i">{{ text }}</p>
-        </div>
-      </div>
+  <section id="about" class="site-wrap section-pad md:flex md:items-center md:justify-evenly md:gap-16">
+    <img v-if="image" :src="withBase(image.src)" :width="image.width" :height="image.height"
+      :alt="portraitImage ? 'سارا رنجبر' : ''" loading="lazy"
+      class="mb-9 aspect-[5/4] w-full rounded-md object-cover md:mb-0 md:aspect-[4/5] md:w-2/5 md:max-w-md">
+    <div class="max-w-xl">
+      <p class="kicker" lang="en">About Sara</p>
+      <h2 class="section-title">{{ about.title }}</h2>
+      <p v-for="(text, i) in about.paragraphs" :key="i" class="mt-5 leading-9 text-ink-muted">{{ text }}</p>
+      <ul v-if="page.highlights.length" class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+        <li v-for="(item, i) in page.highlights" :key="i" class="flex items-center gap-2 text-sm text-accent">
+          <SiteIcon name="star" class="size-3" />{{ item }}
+        </li>
+      </ul>
     </div>
   </section>
 </template>

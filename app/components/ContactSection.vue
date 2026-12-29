@@ -1,61 +1,38 @@
 <script setup lang="ts">
 const {
-  buildWhatsAppUrl,
-  defaultConsultMessage,
-  hasWhatsApp,
-  hasInstagram,
-  instagramUrl,
-  hasPhone,
-  phoneUrl,
-  hasTelegram,
-  telegramUrl,
+  buildWhatsAppUrl, defaultConsultMessage, hasWhatsApp,
+  hasInstagram, instagramUrl, hasPhone, phoneUrl, hasTelegram, telegramUrl,
 } = useContact()
 const contact = useSiteContent().page.contact
-
-const secondary =
-  'inline-flex items-center justify-center rounded-full border border-stone-soft bg-white-soft px-6 py-3 text-sm font-medium text-ink transition hover:border-accent hover:text-accent'
 </script>
 
 <template>
-  <section id="contact" class="scroll-mt-24">
-    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="text-xs font-medium tracking-[0.18em] text-accent">تماس</p>
-        <h2 class="mt-3 text-2xl font-semibold text-ink sm:text-3xl">{{ contact.title }}</h2>
-        <p class="mt-4 text-sm leading-8 text-ink-muted">{{ contact.intro }}</p>
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a
-            :href="hasWhatsApp ? buildWhatsAppUrl(defaultConsultMessage) : '#contact'"
-            :target="hasWhatsApp ? '_blank' : undefined"
-            :rel="hasWhatsApp ? 'noopener noreferrer' : undefined"
-            class="inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-medium text-cream transition hover:bg-accent"
-          >
-            گفت‌وگو در واتساپ
-          </a>
-          <a v-if="hasPhone" :href="phoneUrl" :class="secondary">تماس تلفنی</a>
-          <a
-            v-if="hasTelegram"
-            :href="telegramUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            :class="secondary"
-          >
-            تلگرام
-          </a>
-          <a
-            v-if="hasInstagram"
-            :href="instagramUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            :class="secondary"
-          >
-            اینستاگرام
-          </a>
-        </div>
-        <p v-if="!hasWhatsApp" class="mt-4 text-xs text-ink-muted">
-          لینک واتساپ از طریق متغیر محیطی تنظیم می‌شود (فعلاً خالی است).
-        </p>
+  <section id="contact" class="section-pad bg-accent text-cream">
+    <div class="site-wrap flex flex-col items-center text-center">
+      <SiteIcon name="star" class="mb-5 text-accent-soft" />
+      <h2 class="section-title">{{ contact.title }}</h2>
+      <p class="mt-4 max-w-xl text-balance leading-8">{{ contact.intro }}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a v-if="hasWhatsApp" :href="buildWhatsAppUrl(defaultConsultMessage)" target="_blank" rel="noopener noreferrer">
+          <SiteIcon name="whatsapp" /> واتساپ
+        </a>
+        <a v-if="hasPhone" :href="phoneUrl"><SiteIcon name="phone" /> تماس تلفنی</a>
+        <a v-if="hasInstagram" :href="instagramUrl" target="_blank" rel="noopener noreferrer">
+          <SiteIcon name="instagram" /> اینستاگرام
+        </a>
+        <a v-if="hasTelegram" :href="telegramUrl" target="_blank" rel="noopener noreferrer">تلگرام</a>
       </div>
     </div>
   </section>
 </template>
+
+<style scoped>
+a {
+  display: inline-flex; gap: .65rem; justify-content: center; align-items: center;
+  border-radius: 2rem; border: 1px solid #ffffff85; padding: .8rem 1.5rem;
+  transition: background .25s, color .25s;
+}
+a:hover, a:first-child { background: var(--color-cream); color: var(--color-accent); }
+a:focus-visible { outline-color: white; }
+@media(max-width: 580px) { a { width: min(100%, 20rem); } }
+</style>

@@ -20,6 +20,7 @@ export interface GalleryImage extends SiteImage {
 export interface SiteContent {
   gallery: GalleryImage[]
   heroImage: SiteImage | null
+  mobileCover: string | null
   portraitImage: SiteImage | null
   ogImage: SiteImage | null
   page: PageContent
