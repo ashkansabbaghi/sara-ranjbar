@@ -44,7 +44,7 @@ onUnmounted(() => observer?.disconnect())
       <div :key="play" class="thread" :class="{ playing: play }">
         <div v-for="({ text, timing }, i) in messages" :key="i" class="entry" :style="timing">
           <span class="typing" aria-hidden="true"><i /><i /><i /></span>
-          <p class="bubble">{{ text }}</p>
+          <p class="bubble" :class="{ heart: text === '❤️' }">{{ text }}</p>
         </div>
       </div>
     </div>
@@ -82,6 +82,7 @@ onUnmounted(() => observer?.disconnect())
   text-wrap: pretty;
 }
 .entry:first-child .bubble { border-start-start-radius: 1.45rem; }
+.bubble.heart { font-size: 1.65rem; line-height: 1.25; padding: .6rem .95rem; }
 .typing { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .playing .bubble { animation: appear .42s cubic-bezier(.16,.78,.26,1) calc(var(--delay) + var(--typing)) backwards; }

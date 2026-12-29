@@ -21,7 +21,7 @@ defineProps<{ name: 'arrow' | 'instagram' | 'menu' | 'close' | 'plus' | 'star' |
     </g>
     <g v-else-if="name === 'message'">
       <path d="M5 17a9 9 0 1 1 4 3l-5 1z" />
-      <path d="M12 15.5 8.6 12a2.3 2.3 0 0 1 3.4-3 2.3 2.3 0 0 1 3.4 3Z" />
+      <path fill="#dc303b" stroke="#dc303b" d="M12 15.5 8.6 12a2.3 2.3 0 0 1 3.4-3 2.3 2.3 0 0 1 3.4 3Z" />
     </g>
     <g v-else-if="name === 'calendar'">
       <rect x="3" y="5" width="18" height="16" rx="3" />

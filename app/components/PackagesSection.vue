@@ -22,7 +22,7 @@ function packageWhatsAppUrl(title: string) {
         <p v-if="packages.intro" class="mt-4 max-w-xs leading-8 text-ink-muted">{{ packages.intro }}</p>
         <div v-if="coordinated" class="notice">
           <h3><SiteIcon name="calendar" /> هماهنگی VIP و CIP</h3>
-          <p>لطفاً <strong>۱ تا ۲ هفته قبل از مراسم</strong> پیام بده تا با سالن و شینیون‌کار هماهنگ کنم. در صورت نیاز، پاکسازی پوست رو هم به برنامه اضافه می‌کنیم. قیمت رو بر اساس خدماتی که انتخاب می‌کنی بهت می‌گم.</p>
+          <p>قشنگ‌های من، لطفاً <strong>۱ تا ۲ هفته قبل از مراسم</strong> بهم پیام بدین تا با سالن و شینیون‌کار هماهنگ کنم. اگه لازم باشه، پاکسازی پوست رو هم به برنامه اضافه می‌کنیم. قیمت رو بر اساس خدماتی که انتخاب می‌کنین بهتون می‌گم.</p>
         </div>
       </div>
       <div>
