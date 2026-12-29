@@ -50,7 +50,7 @@ export const PAGE_SCHEMA = group('متن‌های صفحه', {
   highlights: list('ویژگی‌ها (درباره سارا)', 5, text('ویژگی', 60)),
   about: group('درباره سارا', {
     title: text('عنوان', 90),
-    paragraphs: list('پاراگراف‌ها', 6, text('پاراگراف', 600)),
+    paragraphs: list('پیام‌ها', 6, text('پیام', 600), 'هر پیام در یک حباب جداگانه نمایش داده می‌شود.'),
   }),
   packages: group('پکیج‌ها', {
     title: text('عنوان بخش', 90),
@@ -60,7 +60,7 @@ export const PAGE_SCHEMA = group('متن‌های صفحه', {
       8,
       group('پکیج', {
         title: text('نام پکیج', 60),
-        price: text('قیمت', 40),
+        price: text('قیمت', 40, { hint: 'برای VIP و CIP همیشه «از سارا بپرس» نمایش داده می‌شود.' }),
         description: text('توضیح', 240),
       }),
     ),
@@ -87,11 +87,18 @@ export const PAGE_SCHEMA = group('متن‌های صفحه', {
     {
       title: text('عنوان', 70),
       description: text('توضیح', 170),
-      priceRange: text('بازه‌ی قیمت', 40, { required: false }),
+      priceRange: text('بازه‌ی قیمت', 40, { required: false, hint: 'برای خدمات با قیمت استعلامی منتشر نمی‌شود.' }),
     },
     'این متن‌ها در نتیجه‌ی جست‌وجوی گوگل و موقع فرستادن لینک سایت دیده می‌شوند.',
   ),
 })
+
+const ASK_SARA = 'از سارا بپرس'
+
+/** @param {string} title */
+export function needsCoordination(title) {
+  return /\b[vc]ip\b/i.test(title)
+}
 
 /** @type {PageContent} */
 export const PAGE_DEFAULTS = {
@@ -101,20 +108,17 @@ export const PAGE_DEFAULTS = {
     subtitle: 'میکاپ عروس، همراه و مراسم، متناسب با چهره و سلیقه‌ات.',
     badge: '',
   },
-  highlights: [
-    'آرایش تخصصی صورت',
-    'کرج و با هماهنگی خارج از شهر',
-  ],
+  highlights: ['میکاپ آرتیست کرج', 'خارج از کرج با هماهنگی'],
   about: {
-    title: 'من سارا رنجبرم',
+    title: 'سارا رنجبر',
     paragraphs: [
-      'میکاپ آرتیست در کرج هستم. برای من شروع هر میکاپ، شناختن سلیقه‌ی توست. از اینکه چه رنگ‌هایی رو دوست داری تا اینکه روز مراسم با چه آرایشی احساس راحتی می‌کنی.',
-      'موقع کار به بافت پوست، فرم چشم‌ها و هماهنگی رنگ‌ها دقت می‌کنم تا چهره‌ات همون حال و هوایی رو داشته باشه که دوست داری.',
+      'سلام، من سارام!',
+      'من فقط جایی پوشش می‌دم که لازمه، تا بافت پوستت از نزدیک هم طبیعی بمونه.',
     ],
   },
   packages: {
     title: 'خدمات و تعرفه‌ها',
-    intro: 'برای مشاوره، میکاپ مورد نظرت رو انتخاب کن. جزئیات و قیمت نهایی رو با هم هماهنگ می‌کنیم.',
+    intro: 'میکاپ مورد نظرت رو انتخاب کن تا درباره‌ی جزئیاتش با هم صحبت کنیم.',
     items: [
       {
         title: 'میکاپ همراه',
@@ -123,18 +127,18 @@ export const PAGE_DEFAULTS = {
       },
       {
         title: 'میکاپ همراه VIP',
-        price: '۶ میلیون تومان',
-        description: 'نسخه VIP همراه با ماندگاری و جزئیات بیشتر.',
+        price: ASK_SARA,
+        description: 'هماهنگی میکاپ و شینیون همراه با توجه به لباس و زمان مراسم.',
       },
       {
         title: 'میکاپ عروس VIP',
-        price: '۱۳ میلیون تومان',
-        description: 'عروس VIP با رویکرد پوست‌محور و camera-ready.',
+        price: ASK_SARA,
+        description: 'انتخاب سبک میکاپ و شینیون عروس متناسب با فرم چهره و مدل لباس.',
       },
       {
         title: 'میکاپ عروس CIP',
-        price: '۱۵ میلیون تومان',
-        description: 'بالاترین سطح خدمات عروس — ماندگار و کامل.',
+        price: ASK_SARA,
+        description: 'برنامه‌ریزی جزئیات میکاپ و شینیون عروس با توجه به زمان عکاسی و مراسم.',
       },
     ],
     extras: 'ایاب‌وذهاب، مژه پریمیوم، کیت تاچ‌آپ و آموزش کوتاه بازتولید — با هماهنگی هنگام مشاوره.',
@@ -151,7 +155,7 @@ export const PAGE_DEFAULTS = {
     title: 'میکاپ عروس و همراه در کرج | سارا رنجبر',
     description:
       'میکاپ عروس و همراه در کرج با سارا رنجبر — آرایش صورت مینیمال و مدرن، پوست تمیز و فرم طبیعی. مشاوره و رزرو از واتساپ.',
-    priceRange: '۵ تا ۱۵ میلیون تومان',
+    priceRange: '',
   },
 }
 
@@ -238,5 +242,12 @@ export function validatePage(doc) {
   const page = /** @type {PageContent} */ (
     check(PAGE_SCHEMA, doc, PAGE_DEFAULTS, '', errors)
   )
+  // The content repo may still contain fixed prices from an earlier version.
+  for (const item of page.packages.items) {
+    if (needsCoordination(item.title)) {
+      item.price = ASK_SARA
+      page.seo.priceRange = ''
+    }
+  }
   return { page, errors }
 }
