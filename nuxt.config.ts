@@ -40,7 +40,7 @@ export default defineNuxtConfig({
         process.env.NUXT_PUBLIC_SITE_URL || 'https://ashkansabbaghi.github.io/sara-ranjbar'
       ).replace(/\/+$/, ''),
       whatsapp: process.env.NUXT_PUBLIC_WHATSAPP || '989381482799',
-      instagram: process.env.NUXT_PUBLIC_INSTAGRAM || '__sararanjbar',
+      instagram: process.env.NUXT_PUBLIC_INSTAGRAM || 'sararanjbar.makeup',
       phone: process.env.NUXT_PUBLIC_PHONE || '989381482799',
       telegram: process.env.NUXT_PUBLIC_TELEGRAM || '',
       contentRepo: process.env.NUXT_PUBLIC_CONTENT_REPO || 'ashkansabbaghi/sara-ranjbar-content',

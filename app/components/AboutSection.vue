@@ -1,15 +1,15 @@
 <script setup lang="ts">
-const { portraitImage, page, heroImage, gallery } = useSiteContent()
+const { portraitImage, page } = useSiteContent()
 const about = page.about
-const image = portraitImage || (heroImage || gallery.length ? { src: '/brushes-small.webp', width: 900, height: 600 } : null)
 </script>
 
 <template>
-  <section id="about" class="site-wrap section-pad md:flex md:items-center md:justify-evenly md:gap-16">
-    <img v-if="image" :src="withBase(image.src)" :width="image.width" :height="image.height"
-      :alt="portraitImage ? 'سارا رنجبر' : ''" loading="lazy"
-      class="mb-9 aspect-[5/4] w-full rounded-md object-cover md:mb-0 md:aspect-[4/5] md:w-2/5 md:max-w-md">
+  <section id="about" class="site-wrap section-pad flex flex-col-reverse items-center justify-evenly gap-10 md:flex-row md:gap-12">
+    <InstagramProfile id="instagram" class="account" />
     <div class="max-w-xl">
+      <img v-if="portraitImage" :src="withBase(portraitImage.src)" :width="portraitImage.width"
+        :height="portraitImage.height" alt="سارا رنجبر" loading="lazy"
+        class="mb-6 aspect-[5/4] w-full rounded-md object-cover object-top">
       <p class="kicker" lang="en">About Sara</p>
       <h2 class="section-title">{{ about.title }}</h2>
       <p v-for="(text, i) in about.paragraphs" :key="i" class="mt-5 leading-9 text-ink-muted">{{ text }}</p>
@@ -21,3 +21,9 @@ const image = portraitImage || (heroImage || gallery.length ? { src: '/brushes-s
     </div>
   </section>
 </template>
+
+<style scoped>
+@media(min-width: 768px) {
+  .account { flex: 0 0 43%; }
+}
+</style>

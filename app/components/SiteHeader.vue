@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { instagramUrl, hasInstagram } = useContact()
+const { hasInstagram, instagramUrl, instagramHandle } = useContact()
 const { gallery, page } = useSiteContent()
 const links = [
   { href: '#home', label: 'خانه' },
@@ -54,10 +54,13 @@ onUnmounted(() => window.removeEventListener('scroll', updateSection))
           :aria-current="active === link.href ? 'location' : undefined" @click="open = false">
           {{ link.label }}
         </a>
+        <a v-if="hasInstagram" class="mobile-account" :href="instagramUrl" target="_blank"
+          rel="noopener noreferrer" @click="open = false">
+          <SiteIcon name="instagram" /> <bdi dir="ltr">@{{ instagramHandle }}</bdi>
+        </a>
       </nav>
       <div class="actions">
-        <a v-if="hasInstagram" :href="instagramUrl" class="social" aria-label="اینستاگرام"
-          target="_blank" rel="noopener noreferrer"><SiteIcon name="instagram" /></a>
+        <InstagramProfile compact class="social" />
         <a class="pill" href="#contact" @click="open = false">
           مشاوره و رزرو <SiteIcon name="arrow" class="size-5 rotate-45" />
         </a>
@@ -69,13 +72,13 @@ onUnmounted(() => window.removeEventListener('scroll', updateSection))
 <style scoped>
 .skip { position: fixed; top: -150px; background: white; z-index: 50; padding: 1rem; }
 .skip:focus { top: 5px; }
-.bar, nav, .actions, .social { display: flex; align-items: center; }
+.bar, nav, .actions { display: flex; align-items: center; }
 .bar { justify-content: space-between; min-height: 85px; }
 .actions { gap: 1.1rem; }
-.social { justify-content: center; width: 44px; height: 44px; }
+.mobile-account { display: none; }
 nav { gap: clamp(1.2rem, 3vw, 3.25rem); }
 nav a { position: relative; padding-block: .85rem; font-size: .96rem; }
-nav a:hover, nav a[aria-current], .social:hover { color: var(--color-accent); }
+nav a:hover, nav a[aria-current] { color: var(--color-accent); }
 nav a[aria-current]::after {
   content: ""; position: absolute; bottom: 3px; right: 50%;
   width: 5px; height: 5px; border-radius: 50%; background: currentColor;
@@ -83,7 +86,8 @@ nav a[aria-current]::after {
 .toggle { display: none; }
 @media (max-width: 960px) {
   .toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; order: -1; }
-  .social, nav { display: none; }
+  .actions .social, nav { display: none; }
+  .mobile-account { display: flex; align-items: center; gap: .6rem; color: var(--color-accent); }
   nav.open {
     display: grid; position: absolute; top: 100%; inset-inline: 0; gap: 0;
     padding: 1rem 5%; background: var(--color-cream); box-shadow: 0 25px 35px #321f2114;

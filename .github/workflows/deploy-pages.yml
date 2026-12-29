@@ -54,7 +54,7 @@ jobs:
           NUXT_PUBLIC_SITE_URL: https://ashkansabbaghi.github.io/sara-ranjbar
           NUXT_PUBLIC_WHATSAPP: 989381482799
           NUXT_PUBLIC_PHONE: 989381482799
-          NUXT_PUBLIC_INSTAGRAM: __sararanjbar
+          NUXT_PUBLIC_INSTAGRAM: sararanjbar.makeup
           NUXT_PUBLIC_CONTENT_REPO: ${{ vars.CONTENT_REPO || 'ashkansabbaghi/sara-ranjbar-content' }}
 
       - name: Upload Pages artifact
