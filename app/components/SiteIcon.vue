@@ -1,5 +1,5 @@
 <script setup lang="ts">
-defineProps<{ name: 'arrow' | 'instagram' | 'menu' | 'close' | 'plus' | 'star' | 'phone' | 'whatsapp' | 'brush' | 'message' | 'calendar' | 'heart' | 'replay' }>()
+defineProps<{ name: 'arrow' | 'instagram' | 'menu' | 'close' | 'plus' | 'star' | 'phone' | 'whatsapp' | 'brush' | 'message' | 'calendar' | 'replay' }>()
 </script>
 
 <template>
@@ -27,7 +27,6 @@ defineProps<{ name: 'arrow' | 'instagram' | 'menu' | 'close' | 'plus' | 'star' |
       <rect x="3" y="5" width="18" height="16" rx="3" />
       <path d="M7.5 3v4m9-4v4M3 10h18m-12 5 2 2 4-4" />
     </g>
-    <path v-else-if="name === 'heart'" d="M12 20.5 4 13a5.6 5.6 0 1 1 8-7.5A5.6 5.6 0 1 1 20 13Z" />
     <path v-else-if="name === 'replay'" d="M4 10a8 8 0 1 1 1 6M4 4v6h6" />
     <path v-else-if="name === 'phone'" d="M5 3c-3 1-2 7 3 13s11 6 13 3l-1-4-5-1-2 2c-2-1-4-3-5-6l2-2-2-5z" />
     <g v-else>
