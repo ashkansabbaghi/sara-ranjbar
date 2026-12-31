@@ -103,3 +103,19 @@ Renew `SARA_PANEL` before it expires (every 90 days).
 2. Add `public/CNAME` with the domain.
 3. In `deploy-pages.yml` set `NUXT_APP_BASE_URL: /` and `NUXT_PUBLIC_SITE_URL: https://<domain>`.
 4. Optional: put the domain behind a CDN to add HSTS, `frame-ancestors` and other headers.
+
+## Private customer calendar
+
+Open تقویم ویژه in /studio. The existing studio token needs Contents read/write and
+permission to create the studio-calendar branch in the **private** content repository.
+The first save creates that branch from main. Keep it private and never merge it into main.
+Customer records live in occasions.json on that branch. Anyone with content repository
+read access can see them, including previous versions after edits or deletion.
+The panel refuses public repositories. Saves use the file SHA to detect concurrent changes.
+
+Dates follow the Persian calendar and Tehran time. Annual 30 Esfand events fall on 29
+Esfand in shorter years. The reminder list covers the selected lead time through the
+event day. WhatsApp opens a draft for manual sending. Mark each occurrence sent in the
+panel after sending. No background messages or delivery receipts are enabled.
+
+Run calendar checks with Node 22.6+ using `node --experimental-strip-types --test tests/occasions.test.mjs`.

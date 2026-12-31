@@ -5,6 +5,7 @@
 // site shares the *.github.io origin with other pages. Every action is one atomic commit
 // (blobs -> tree -> commit -> fast-forward ref), retried once if the branch moved meanwhile.
 
+import { parseOccasions, type Occasion } from '~/utils/occasions'
 import type { GalleryCategory } from '~/utils/gallery'
 import { cleanText, unsafeText, validatePage, type PageContent } from '#shared/page-content.mjs'
 
@@ -374,6 +375,57 @@ export function useContentRepo() {
     })
   }
 
+  // Keep customer information off main and out of the Pages checkout.
+  const calendarBranch = 'studio-calendar'
+  const calendarPath = '/contents/occasions.json'
+
+  async function requirePrivate() {
+    const metadata = await getJson<{ private: boolean }>('')
+    if (metadata.private !== true) throw new Error('تقویم فقط در مخزن خصوصی فعال است.')
+  }
+
+  async function readCalendar() {
+    await requirePrivate()
+    try {
+      const file = await getJson<{ sha: string; content: string }>(calendarPath + '?ref=' + calendarBranch)
+      return { sha: file.sha, items: parseOccasions(base64ToUtf8(file.content)) }
+    } catch (e) {
+      if (!(e instanceof RepoError && e.status === 404)) throw e
+      return { sha: '', items: [] as Occasion[] }
+    }
+  }
+
+  async function saveCalendar(items: Occasion[], sha: string) {
+    await requirePrivate()
+    const blob = new Blob([JSON.stringify(items)])
+    if (blob.size > 1000000) throw new Error('ظرفیت تقویم پر شده است.')
+    if (!sha) {
+      try {
+        await api('/git/refs', {
+          method: 'POST',
+          body: { ref: 'refs/heads/' + calendarBranch, sha: snapshot.value!.headSha },
+        })
+      } catch (e) {
+        if (!(e instanceof RepoError && e.status === 422)) throw e
+        await api('/git/ref/heads/' + calendarBranch)
+      }
+    }
+    try {
+      const result = await api(calendarPath, {
+        method: 'PUT',
+        body: {
+          branch: calendarBranch, message: 'Update studio calendar',
+          content: await blobToBase64(blob), sha: sha || undefined,
+        },
+      })
+      return (await result.json()).content.sha as string
+    } catch (e) {
+      if (e instanceof RepoError && [409, 422].includes(e.status))
+        throw new Error('تقویم تغییر کرده است. فهرست را تازه کنید و دوباره تلاش کنید.')
+      throw e
+    }
+  }
+
   async function previewUrl(file: string) {
     const cached = previews.get(file)
     if (cached) return cached
@@ -398,6 +450,8 @@ export function useContentRepo() {
     movePhoto,
     setSiteImage,
     savePage,
+    readCalendar,
+    saveCalendar,
     previewUrl,
   }
 }
