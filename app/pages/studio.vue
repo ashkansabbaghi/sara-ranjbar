@@ -13,11 +13,12 @@ const textsDirty = useState('studio-texts-dirty', () => false)
 
 const ready = ref(false)
 const tokenInput = ref('')
-const tab = ref<'photos' | 'texts'>('photos')
+const tab = ref<'photos' | 'texts' | 'calendar'>('photos')
 
 const tabs = [
   { key: 'photos', label: 'عکس‌ها' },
   { key: 'texts', label: 'متن‌ها و قیمت‌ها' },
+  { key: 'calendar', label: 'تقویم ویژه' },
 ] as const
 
 onMounted(async () => {
@@ -105,9 +106,9 @@ const secondary = `${button} border border-stone-soft bg-white-soft text-ink hov
           :key="t.key"
           type="button"
           :aria-pressed="tab === t.key"
-          class="rounded-full border px-4 py-1.5 text-sm transition"
+          class="rounded-full border px-2 sm:px-4 py-1.5 text-xs sm:text-sm transition"
           :class="tab === t.key ? 'border-ink bg-ink text-cream' : 'border-stone-soft bg-white-soft text-ink'"
-          @click="tab = t.key"
+          :disabled="busy" @click="tab = t.key"
         >
           {{ t.label }}
           <span v-if="t.key === 'texts' && textsDirty" class="ms-1 text-accent" aria-label="ذخیره‌نشده">●</span>
@@ -149,6 +150,7 @@ const secondary = `${button} border border-stone-soft bg-white-soft text-ink hov
 
       <!-- v-show keeps unsaved text edits while switching tabs. -->
       <template v-else-if="repo.snapshot.value">
+        <StudioCalendarPanel v-if="tab === 'calendar'" />
         <StudioPhotosPanel v-show="tab === 'photos'" />
         <StudioTextsPanel v-show="tab === 'texts'" />
       </template>
